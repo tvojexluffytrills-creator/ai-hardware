@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Hardware Price Tracker · RAM & SSD · Buy Guide</title>
+  <!-- fonts: Inter + JetBrains Mono, with tabular-nums -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- GLOBAL RESET & TOKENS ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #F8F9FA;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --ink: #0F172A;
+      --slate: #64748B;
+      --crimson: #DC2626;
+      --emerald: #059669;
+      --amber: #D97706;
+      --border-light: #F1F5F9;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.02);
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+      --mono-nums: tabular-nums;
+      --transition-smooth: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      padding: 24px 20px 64px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* typography */
+    h1, h2, h3, h4 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: var(--mono-nums);
+      letter-spacing: -0.01em;
+    }
+
+    /* layout containers */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* ---------- TICKER BAR ---------- */
+    .ticker-bar {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding: 10px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ticker-item {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .ticker-label {
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate);
+    }
+
+    .ticker-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ticker-change {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+    }
+
+    .ticker-change.up {
+      color: var(--crimson);
+      background: #FEF2F2;
+    }
+
+    .ticker-change.down {
+      color: var(--emerald);
+      background: #ECFDF5;
+    }
+
+    .live-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--slate);
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--emerald);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.1); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* ---------- MAIN GRID ---------- */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    /* chart card */
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px 24px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .chart-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .chart-title span {
+      font-weight: 400;
+      color: var(--slate);
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    .chart-controls {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg);
+      padding: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .control-btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      background: transparent;
+      border: none;
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.15s;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .control-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.04);
+      font-weight: 600;
+    }
+
+    .control-btn:hover:not(.active) {
+      color: var(--ink);
+    }
+
+    /* chart container */
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      margin-bottom: 16px;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--border-light);
+    }
+
+    /* annotation note */
+    .chart-annotation {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--slate);
+      margin-top: 8px;
+      font-family: var(--font-mono);
+    }
+
+    .annotation-marker {
+      width: 12px;
+      height: 12px;
+      background: var(--amber);
+      border-radius: 1px;
+    }
+
+    /* ---------- TABLE ---------- */
+    .table-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .table-header h2 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 900px;
+    }
+
+    th {
+      text-align: left;
+      padding: 12px 16px;
+      background: var(--bg);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--slate);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    th:hover {
+      color: var(--ink);
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .component-name {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .component-spec {
+      font-size: 12px;
+      color: var(--slate);
+      font-family: var(--font-mono);
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    .surge-up {
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    .surge-down {
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .sparkline {
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    .supply-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      font-family: var(--font-mono);
+    }
+
+    .supply-high {
+      background: #FEF2F2;
+      color: var(--crimson);
+    }
+
+    .supply-medium {
+      background: #FFFBEB;
+      color: var(--amber);
+    }
+
+    .supply-low {
+      background: #ECFDF5;
+      color: var(--emerald);
+    }
+
+    /* ---------- EDITORIAL CARDS ---------- */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 8px;
+    }
+
+    .editorial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .editorial-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .editorial-card h3 .marker {
+      width: 3px;
+      height: 16px;
+      background: var(--crimson);
+      display: inline-block;
+    }
+
+    .editorial-card p {
+      font-size: 14px;
+      color: var(--slate);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .editorial-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .editorial-card .stat-highlight {
+      color: var(--ink);
+      font-weight: 600;
+      font-family: var(--font-mono);
+    }
+
+    /* ---------- BUY TABS SECTION ---------- */
+    .buy-tabs-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .buy-tabs-nav {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .buy-tab-btn {
+      flex: 1;
+      padding: 16px 20px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      background: transparent;
+      border: none;
+      color: var(--slate);
+      cursor: pointer;
+      transition: all var(--transition-smooth);
+      border-bottom: 2px solid transparent;
+      position: relative;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .buy-tab-btn:hover {
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .buy-tab-btn.active {
+      color: var(--ink);
+      background: var(--surface);
+      border-bottom-color: var(--crimson);
+    }
+
+    .buy-tab-btn .tab-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--crimson);
+      color: #fff;
+      padding: 1px 5px;
+      border-radius: 2px;
+      margin-left: 6px;
+      font-family: var(--font-mono);
+      vertical-align: middle;
+    }
+
+    .buy-tab-btn .tab-badge.deal {
+      background: var(--emerald);
+    }
+
+    .buy-tab-panels {
+      padding: 0;
+    }
+
+    .buy-panel {
+      display: none;
+      padding: 24px;
+    }
+
+    .buy-panel.active {
+      display: block;
+      animation: panelFadeIn 0.3s ease-out;
+    }
+
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* buy table */
+    .buy-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 800px;
+    }
+
+    .buy-table th {
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--bg);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      cursor: default;
+    }
+
+    .buy-table td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: middle;
+    }
+
+    .buy-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .buy-table tr:hover td {
+      background: #FCFCFD;
+    }
+
+    .deal-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-family: var(--font-mono);
+      margin-left: 8px;
+    }
+
+    .deal-badge.best {
+      background: #ECFDF5;
+      color: var(--emerald);
+    }
+
+    .deal-badge.hot {
+      background: #FEF2F2;
+      color: var(--crimson);
+    }
+
+    .deal-badge.value {
+      background: #FFFBEB;
+      color: var(--amber);
+    }
+
+    .buy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      background: var(--ink);
+      color: #fff;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: all var(--transition-smooth);
+      border-radius: 2px;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .buy-btn:hover {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgb(220 38 38 / 0.2);
+    }
+
+    .buy-btn:active {
+      transform: translateY(0);
+    }
+
+    .buy-btn.outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .buy-btn.outline:hover {
+      background: var(--bg);
+      border-color: var(--slate);
+      transform: translateY(-1px);
+      box-shadow: none;
+    }
+
+    .savings-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--emerald);
+      background: #ECFDF5;
+      padding: 2px 6px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-left: 6px;
+    }
+
+    .urgency-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      font-size: 12px;
+      color: var(--amber);
+      font-weight: 500;
+      font-family: var(--font-mono);
+    }
+
+    .urgency-bar .pulse-icon {
+      width: 8px;
+      height: 8px;
+      background: var(--amber);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    /* ---------- LIVE MOTION EFFECTS ---------- */
+    @keyframes slideInUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .price-flash {
+      animation: priceFlash 0.7s ease-out;
+    }
+
+    @keyframes priceFlash {
+      0% { background: #FEF2F2; color: var(--crimson); }
+      100% { background: transparent; color: inherit; }
+    }
+
+    .price-flash-down {
+      animation: priceFlashDown 0.7s ease-out;
+    }
+
+    @keyframes priceFlashDown {
+      0% { background: #ECFDF5; color: var(--emerald); }
+      100% { background: transparent; color: inherit; }
+    }
+
+    .tab-live-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--emerald);
+      border-radius: 50%;
+      margin-left: 6px;
+      animation: pulse 1.5s infinite;
+      vertical-align: middle;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .editorial-grid {
+        grid-template-columns: 1fr;
+      }
+      .chart-container {
+        height: 320px;
+      }
+      .buy-tabs-nav {
+        flex-wrap: wrap;
+      }
+      .buy-tab-btn {
+        flex: 1 1 auto;
+        padding: 12px 16px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 16px 12px 40px; }
+      .ticker-bar { gap: 16px; padding: 10px 14px; }
+      .live-indicator { margin-left: 0; }
+      .chart-card { padding: 16px; }
+      .chart-header { flex-direction: column; align-items: flex-start; }
+      .control-group { flex-wrap: wrap; }
+      .buy-panel { padding: 16px; }
+      .buy-table { font-size: 13px; }
+      .buy-table td, .buy-table th { padding: 10px 8px; }
+    }
+
+    /* keyboard focus */
+    :focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- TICKER BAR -->
+    <div class="ticker-bar" role="status" aria-live="polite">
+      <div class="ticker-item">
+        <span class="ticker-label">DDR5-6000 32GB</span>
+        <span class="ticker-value" id="ticker-ddr5">$3.42/GB</span>
+        <span class="ticker-change up" id="ticker-ddr5-chg">+2.1%</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">DDR4-3200 32GB</span>
+        <span class="ticker-value" id="ticker-ddr4">$2.18/GB</span>
+        <span class="ticker-change up" id="ticker-ddr4-chg">+1.4%</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">PCIe 4.0 NVMe 1TB</span>
+        <span class="ticker-value" id="ticker-ssd1">$0.089/GB</span>
+        <span class="ticker-change up" id="ticker-ssd1-chg">+3.8%</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">NAND/DRAM SPOT</span>
+        <span class="ticker-value" id="ticker-nand">+7.2%</span>
+        <span class="ticker-change up" id="ticker-nand-chg">▲</span>
+      </div>
+      <div class="live-indicator">
+        <span class="live-dot"></span>
+        <span>LIVE</span>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <!-- CHART SECTION -->
+      <div class="chart-card animate-on-scroll">
+        <div class="chart-header">
+          <div class="chart-title">
+            Price Surge · AI Infrastructure Boom
+            <span>2022–present</span>
+          </div>
+          <div class="chart-controls">
+            <div class="control-group" role="group" aria-label="Product category">
+              <button class="control-btn active" data-category="ram" aria-pressed="true">RAM</button>
+              <button class="control-btn" data-category="ssd" aria-pressed="false">SSD</button>
+            </div>
+            <div class="control-group" role="group" aria-label="Price metric">
+              <button class="control-btn active" data-metric="pergb" aria-pressed="true">$/GB</button>
+              <button class="control-btn" data-metric="total" aria-pressed="false">Total Kit $</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="priceChart" width="1200" height="400" aria-label="Price history chart showing AI boom inflection point"></canvas>
+        </div>
+
+        <div class="chart-annotation">
+          <span class="annotation-marker"></span>
+          <span>AI Infrastructure Boom (Q3 2023) — HBM/DRAM/NAND supply squeeze</span>
+        </div>
+      </div>
+
+      <!-- COMPONENT TABLE -->
+      <div class="table-section animate-on-scroll">
+        <div class="table-header">
+          <h2>Benchmark Components · Surge Analysis</h2>
+          <span class="mono" style="font-size:12px; color:var(--slate);">As of <span id="table-date">2025-03-14</span></span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Spec</th>
+              <th>Pre-AI Low (2023)</th>
+              <th>Current Price</th>
+              <th>% Surge</th>
+              <th>30-Day Trend</th>
+              <th>Supply Pressure</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <!-- injected via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- EDITORIAL CONTEXT CARDS -->
+      <div class="editorial-grid animate-on-scroll">
+        <div class="editorial-card">
+          <h3><span class="marker"></span>Why DRAM prices spiked</h3>
+          <p>DRAM fabs reallocated <span class="stat-highlight">~38% of wafer capacity</span> to HBM3e for AI accelerators (NVIDIA H100/B200, AMD MI300). Consumer DDR5 supply tightened as Samsung, SK Hynix, and Micron prioritized high-margin enterprise contracts.</p>
+          <p>The result: DDR5-6000 32GB kits rose from <span class="stat-highlight">$79 (Q2 2023)</span> to <span class="stat-highlight">$109 (Q1 2025)</span>, a <span class="stat-highlight">38% increase</span> — with the steepest climb after Q3 2023.</p>
+        </div>
+        <div class="editorial-card">
+          <h3><span class="marker" style="background:var(--amber);"></span>NVMe SSD & NAND squeeze</h3>
+          <p>Enterprise AI data centers absorbed high-capacity QLC/TLC NAND, while controller and DRAM cache shortages added pressure. PCIe 4.0 1TB drives hit <span class="stat-highlight">$0.089/GB</span> — up <span class="stat-highlight">56%</span> from the 2023 oversupply low of <span class="stat-highlight">$0.057/GB</span>.</p>
+          <p>PCIe 5.0 drives saw even sharper increases (<span class="stat-highlight">+72%</span>) as they compete for the same NAND and controller supply, with AI server demand showing no signs of easing.</p>
+        </div>
+      </div>
+
+      <!-- BUY TABS SECTION -->
+      <div class="buy-tabs-section animate-on-scroll">
+        <div class="buy-tabs-nav" role="tablist" aria-label="Buy recommendations">
+          <button class="buy-tab-btn active" role="tab" aria-selected="true" aria-controls="panel-best-deals" id="tab-best-deals" data-tab="best-deals">
+            🏆 Best Deals
+            <span class="tab-badge deal">LIVE</span>
+            <span class="tab-live-dot"></span>
+          </button>
+          <button class="buy-tab-btn" role="tab" aria-selected="false" aria-controls="panel-price-alerts" id="tab-price-alerts" data-tab="price-alerts">
+            🔔 Price Alerts
+            <span class="tab-badge">3</span>
+            <span class="tab-live-dot"></span>
+          </button>
+        </div>
+
+        <div class="buy-tab-panels">
+          <!-- PANEL 1: BEST DEALS -->
+          <div class="buy-panel active" id="panel-best-deals" role="tabpanel" aria-labelledby="tab-best-deals">
+            <div class="urgency-bar">
+              <span class="pulse-icon"></span>
+              <span>Prices updated in real-time · Best deals refresh every 15s · Last sync: <span id="last-sync-time" class="mono">just now</span></span>
+            </div>
+            <table class="buy-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Spec</th>
+                  <th>Retailer</th>
+                  <th>Price</th>
+                  <th>$/GB</th>
+                  <th>vs. Pre-AI Low</th>
+                  <th>Deal</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="best-deals-body">
+                <!-- injected via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- PANEL 2: PRICE ALERTS -->
+          <div class="buy-panel" id="panel-price-alerts" role="tabpanel" aria-labelledby="tab-price-alerts">
+            <div class="urgency-bar" style="background: #FEF2F2; border-color: #FECACA; color: var(--crimson);">
+              <span class="pulse-icon" style="background: var(--crimson);"></span>
+              <span>⚠️ Price drop alerts · 3 components hit 30-day lows · Auto-refreshing</span>
+            </div>
+            <table class="buy-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Spec</th>
+                  <th>Current</th>
+                  <th>30d Low</th>
+                  <th>Drop %</th>
+                  <th>Alert Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="price-alerts-body">
+                <!-- injected via JS -->
+              </tbody>
+            </table>
+            <div style="margin-top: 16px; padding: 14px; background: var(--bg); border: 1px solid var(--border); display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+              <span class="mono" style="font-size: 12px; color: var(--slate);">SET ALERT:</span>
+              <input type="text" placeholder="Enter component name or SKU..." style="flex: 1; min-width: 200px; padding: 8px 12px; font-family: var(--font-mono); font-size: 13px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 2px;" id="alert-input" aria-label="Component name for price alert">
+              <input type="number" placeholder="Target $/GB" style="width: 130px; padding: 8px 12px; font-family: var(--font-mono); font-size: 13px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 2px;" id="alert-price-input" aria-label="Target price per GB">
+              <button class="buy-btn" style="padding: 8px 20px;" onclick="addPriceAlert()">+ Set Alert</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- END BUY TABS SECTION -->
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- MOCK DATA ----------
+      const DATA = {
+        timeline: [
+          { date: '2022-01', label: 'Jan 22' }, { date: '2022-04', label: 'Apr 22' }, { date: '2022-07', label: 'Jul 22' }, { date: '2022-10', label: 'Oct 22' },
+          { date: '2023-01', label: 'Jan 23' }, { date: '2023-04', label: 'Apr 23' }, { date: '2023-07', label: 'Jul 23' }, { date: '2023-10', label: 'Oct 23' },
+          { date: '2024-01', label: 'Jan 24' }, { date: '2024-04', label: 'Apr 24' }, { date: '2024-07', label: 'Jul 24' }, { date: '2024-10', label: 'Oct 24' },
+          { date: '2025-01', label: 'Jan 25' }, { date: '2025-03', label: 'Mar 25' }
+        ],
+        ram: {
+          ddr4: {
+            pergb: [2.45, 2.32, 2.18, 1.95, 1.82, 1.74, 1.79, 2.08, 2.21, 2.35, 2.42, 2.58, 2.69, 2.74],
+            total: [78.40, 74.24, 69.76, 62.40, 58.24, 55.68, 57.28, 66.56, 70.72, 75.20, 77.44, 82.56, 86.08, 87.68]
+          },
+          ddr5: {
+            pergb: [3.95, 3.68, 3.22, 2.85, 2.62, 2.48, 2.55, 3.02, 3.21, 3.38, 3.52, 3.68, 3.79, 3.88],
+            total: [126.40, 117.76, 103.04, 91.20, 83.84, 79.36, 81.60, 96.64, 102.72, 108.16, 112.64, 117.76, 121.28, 124.16]
+          }
+        },
+        ssd: {
+          pcie4: {
+            pergb: [0.078, 0.072, 0.065, 0.058, 0.054, 0.057, 0.062, 0.068, 0.074, 0.079, 0.083, 0.087, 0.089, 0.091],
+            total: [78.00, 72.00, 65.00, 58.00, 54.00, 57.00, 62.00, 68.00, 74.00, 79.00, 83.00, 87.00, 89.00, 91.00]
+          },
+          pcie5: {
+            pergb: [0.118, 0.105, 0.094, 0.086, 0.082, 0.088, 0.096, 0.108, 0.118, 0.126, 0.132, 0.138, 0.142, 0.146],
+            total: [118.00, 105.00, 94.00, 86.00, 82.00, 88.00, 96.00, 108.00, 118.00, 126.00, 132.00, 138.00, 142.00, 146.00]
+          }
+        },
+        preAI: {
+          ddr4: { pergb: 1.74, total: 55.68 },
+          ddr5: { pergb: 2.48, total: 79.36 },
+          pcie4: { pergb: 0.057, total: 57.00 },
+          pcie5: { pergb: 0.082, total: 82.00 }
+        }
+      };
+
+      let state = {
+        category: 'ram',
+        metric: 'pergb',
+        liveInterval: null
+      };
+
+      // ---------- CHART SETUP ----------
+      const canvas = document.getElementById('priceChart');
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        ctx.scale(dpr, dpr);
+        drawChart();
+      }
+
+      function drawChart() {
+        const dpr = window.devicePixelRatio || 1;
+        const w = canvas.width / dpr;
+        const h = canvas.height / dpr;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const ml = 60, mr = 24, mt = 30, mb = 40;
+        const plotW = w - ml - mr;
+        const plotH = h - mt - mb;
+
+        const timeline = DATA.timeline;
+        const n = timeline.length;
+
+        const series = getSeries();
+        const allValues = series.flatMap(s => s.data);
+        const yMin = Math.min(...allValues) * 0.92;
+        const yMax = Math.max(...allValues) * 1.08;
+
+        const xPos = (i) => ml + (i / (n - 1)) * plotW;
+        const yPos = (v) => mt + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
+
+        // grid
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 0.75;
+        ctx.font = '11px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#64748B';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        const yTicks = 6;
+        for (let i = 0; i <= yTicks; i++) {
+          const val = yMin + (i / yTicks) * (yMax - yMin);
+          const y = yPos(val);
+          ctx.beginPath();
+          ctx.moveTo(ml, y);
+          ctx.lineTo(w - mr, y);
+          ctx.stroke();
+          const label = state.metric === 'pergb' ? '$' + val.toFixed(3) : '$' + val.toFixed(0);
+          ctx.fillText(label, ml - 8, y);
+        }
+
+        // x labels
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        const step = Math.ceil(n / 7);
+        for (let i = 0; i < n; i += step) {
+          const x = xPos(i);
+          ctx.fillStyle = '#64748B';
+          ctx.fillText(timeline[i].label, x, mt + plotH + 8);
+        }
+        if ((n - 1) % step !== 0) {
+          ctx.fillText(timeline[n - 1].label, xPos(n - 1), mt + plotH + 8);
+        }
+
+        // AI marker
+        const aiIndex = 7.5;
+        const aiX = xPos(aiIndex);
+        ctx.save();
+        ctx.strokeStyle = '#D97706';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(aiX, mt);
+        ctx.lineTo(aiX, mt + plotH);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.save();
+        ctx.fillStyle = '#D97706';
+        ctx.font = 'bold 11px "Inter", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('AI Infrastructure Boom', aiX + 8, mt + 14);
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.fillText('Q3 2023', aiX + 8, mt + 28);
+        ctx.restore();
+
+        // series lines
+        const colors = ['#DC2626', '#0F172A'];
+        series.forEach((s, idx) => {
+          ctx.beginPath();
+          ctx.strokeStyle = colors[idx];
+          ctx.lineWidth = 2;
+          ctx.lineJoin = 'round';
+          for (let i = 0; i < n; i++) {
+            const x = xPos(i);
+            const y = yPos(s.data[i]);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          ctx.fillStyle = colors[idx];
+          for (let i = 0; i < n; i++) {
+            const x = xPos(i);
+            const y = yPos(s.data[i]);
+            ctx.beginPath();
+            ctx.arc(x, y, 2.5, 0, 2 * Math.PI);
+            ctx.fill();
+          }
+        });
+
+        // legend
+        ctx.font = '12px "Inter", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        let lx = ml + 10;
+        const ly = mt + 6;
+        series.forEach((s, idx) => {
+          ctx.fillStyle = colors[idx];
+          ctx.fillRect(lx, ly + 2, 12, 3);
+          ctx.fillStyle = '#0F172A';
+          ctx.fillText(s.label, lx + 18, ly - 2);
+          lx += ctx.measureText(s.label).width + 40;
+        });
+
+        chartMeta = { ml, mr, mt, mb, plotW, plotH, n, xPos, yPos, series };
+      }
+
+      let chartMeta = null;
+
+      function getSeries() {
+        if (state.category === 'ram') {
+          return [
+            { label: 'DDR4-3200', data: DATA.ram.ddr4[state.metric], color: '#DC2626' },
+            { label: 'DDR5-6000', data: DATA.ram.ddr5[state.metric], color: '#0F172A' }
+          ];
+        } else {
+          return [
+            { label: 'PCIe 4.0', data: DATA.ssd.pcie4[state.metric], color: '#DC2626' },
+            { label: 'PCIe 5.0', data: DATA.ssd.pcie5[state.metric], color: '#0F172A' }
+          ];
+        }
+      }
+
+      // ---------- HOVER ----------
+      let hoverIndex = -1;
+      canvas.addEventListener('mousemove', (e) => {
+        if (!chartMeta) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.clientX - rect.left);
+        const y = (e.clientY - rect.top);
+        const { ml, mr, mt, mb, plotW, plotH, n, xPos } = chartMeta;
+
+        let nearest = -1;
+        let minDist = Infinity;
+        for (let i = 0; i < n; i++) {
+          const dist = Math.abs(x - xPos(i));
+          if (dist < minDist) { minDist = dist; nearest = i; }
+        }
+        if (minDist > 30) nearest = -1;
+
+        if (nearest !== hoverIndex) {
+          hoverIndex = nearest;
+          drawChart();
+          if (hoverIndex >= 0) drawHover(hoverIndex, x, y);
+        } else if (hoverIndex >= 0) {
+          drawChart();
+          drawHover(hoverIndex, x, y);
+        }
+      });
+
+      canvas.addEventListener('mouseleave', () => {
+        hoverIndex = -1;
+        drawChart();
+      });
+
+      function drawHover(index, mx, my) {
+        if (!chartMeta) return;
+        const { ml, mr, mt, mb, plotW, plotH, n, xPos, yPos, series } = chartMeta;
+        const dpr = window.devicePixelRatio || 1;
+        const w = canvas.width / dpr;
+        const h = canvas.height / dpr;
+
+        const x = xPos(index);
+        ctx.save();
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 0.8;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(x, mt);
+        ctx.lineTo(x, mt + plotH);
+        ctx.stroke();
+        ctx.restore();
+
+        const timeline = DATA.timeline[index];
+        const lines = [];
+        lines.push({ text: timeline.date, bold: true });
+        series.forEach(s => {
+          const val = s.data[index];
+          const formatted = state.metric === 'pergb' ? '$' + val.toFixed(3) : '$' + val.toFixed(0);
+          lines.push({ text: s.label + ': ' + formatted, color: s.color });
+        });
+
+        const preAIKey = state.category === 'ram'
+          ? (series[0].label.includes('DDR4') ? 'ddr4' : 'ddr5')
+          : (series[0].label.includes('4.0') ? 'pcie4' : 'pcie5');
+        const preAIVal = DATA.preAI[preAIKey][state.metric];
+        const currentVal = series[0].data[index];
+        const pct = ((currentVal - preAIVal) / preAIVal * 100).toFixed(1);
+        lines.push({ text: `vs pre-AI low: +${pct}%`, color: '#DC2626' });
+
+        ctx.font = '12px "JetBrains Mono", monospace';
+        let maxW = 0;
+        lines.forEach(l => { maxW = Math.max(maxW, ctx.measureText(l.text).width); });
+        const boxW = maxW + 24;
+        const lineH = 20;
+        const boxH = lines.length * lineH + 16;
+
+        let tx = x + 16;
+        let ty = my - boxH / 2;
+        if (tx + boxW > w - 10) tx = x - boxW - 16;
+        if (ty < 10) ty = 10;
+        if (ty + boxH > h - 10) ty = h - boxH - 10;
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 1;
+        ctx.shadowColor = 'rgba(0,0,0,0.06)';
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.roundRect(tx, ty, boxW, boxH, 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        lines.forEach((l, i) => {
+          ctx.font = l.bold ? 'bold 12px "JetBrains Mono", monospace' : '12px "JetBrains Mono", monospace';
+          ctx.fillStyle = l.color || '#0F172A';
+          ctx.fillText(l.text, tx + 12, ty + 10 + i * lineH);
+        });
+
+        series.forEach(s => {
+          const y = yPos(s.data[index]);
+          ctx.beginPath();
+          ctx.arc(x, y, 5, 0, 2 * Math.PI);
+          ctx.fillStyle = s.color;
+          ctx.fill();
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        });
+      }
+
+      if (!CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+          if (r === undefined) r = 0;
+          this.moveTo(x + r, y);
+          this.lineTo(x + w - r, y);
+          this.quadraticCurveTo(x + w, y, x + w, y + r);
+          this.lineTo(x + w, y + h - r);
+          this.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          this.lineTo(x + r, y + h);
+          this.quadraticCurveTo(x, y + h, x, y + h - r);
+          this.lineTo(x, y + r);
+          this.quadraticCurveTo(x, y, x + r, y);
+          return this;
+        };
+      }
+
+      // ---------- CONTROLS ----------
+      document.querySelectorAll('.control-btn[data-category]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.control-btn[data-category]').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          state.category = btn.dataset.category;
+          hoverIndex = -1;
+          drawChart();
+        });
+      });
+
+      document.querySelectorAll('.control-btn[data-metric]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.control-btn[data-metric]').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          state.metric = btn.dataset.metric;
+          hoverIndex = -1;
+          drawChart();
+          updateTable();
+        });
+      });
+
+      // ---------- TABLE ----------
+      const tableData = [
+        { name: 'Corsair Vengeance DDR5', spec: '32GB (2×16GB) DDR5-6000 CL36', pre: 79.36, current: 109.99, supply: 'High', trend: [78, 82, 88, 94, 98, 104, 110], category: 'ram' },
+        { name: 'Crucial Pro DDR4', spec: '32GB (2×16GB) DDR4-3200 CL22', pre: 55.68, current: 62.99, supply: 'Medium', trend: [56, 57, 59, 60, 61, 62, 63], category: 'ram' },
+        { name: 'G.Skill Trident Z5', spec: '32GB (2×16GB) DDR5-6400 CL32', pre: 89.99, current: 124.99, supply: 'High', trend: [88, 95, 102, 108, 115, 120, 125], category: 'ram' },
+        { name: 'Samsung 990 Pro', spec: '2TB PCIe 4.0 NVMe M.2', pre: 129.99, current: 169.99, supply: 'High', trend: [130, 138, 148, 155, 162, 168, 170], category: 'ssd' },
+        { name: 'Crucial P3 Plus', spec: '1TB PCIe 4.0 NVMe M.2', pre: 54.99, current: 74.99, supply: 'Medium', trend: [55, 58, 62, 66, 70, 73, 75], category: 'ssd' },
+        { name: 'WD Black SN850X', spec: '2TB PCIe 4.0 NVMe M.2', pre: 139.99, current: 184.99, supply: 'High', trend: [140, 150, 160, 170, 178, 182, 185], category: 'ssd' },
+        { name: 'Samsung 9100 Pro', spec: '2TB PCIe 5.0 NVMe M.2', pre: 189.99, current: 259.99, supply: 'High', trend: [190, 205, 220, 235, 245, 255, 260], category: 'ssd' },
+        { name: 'SK Hynix Platinum P41', spec: '2TB PCIe 4.0 NVMe M.2', pre: 124.99, current: 159.99, supply: 'Medium', trend: [125, 132, 140, 148, 155, 158, 160], category: 'ssd' }
+      ];
+
+      let sortKey = 'name';
+      let sortAsc = true;
+
+      function updateTable() {
+        const tbody = document.getElementById('table-body');
+        let rows = [...tableData];
+        if (state.category === 'ram') rows = rows.filter(r => r.category === 'ram');
+        else rows = rows.filter(r => r.category === 'ssd');
+
+        rows.sort((a, b) => {
+          let va = a[sortKey];
+          let vb = b[sortKey];
+          if (sortKey === 'name' || sortKey === 'spec' || sortKey === 'supply') {
+            va = String(va).toLowerCase();
+            vb = String(vb).toLowerCase();
+          }
+          if (va < vb) return sortAsc ? -1 : 1;
+          if (va > vb) return sortAsc ? 1 : -1;
+          return 0;
+        });
+
+        function sparklineSVG(values, color) {
+          const w = 80, h = 24;
+          const min = Math.min(...values);
+          const max = Math.max(...values);
+          const range = max - min || 1;
+          const pts = values.map((v, i) => {
+            const x = (i / (values.length - 1)) * w;
+            const y = h - ((v - min) / range) * (h - 4) - 2;
+            return `${x},${y}`;
+          }).join(' ');
+          return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="sparkline"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        }
+
+        tbody.innerHTML = rows.map(row => {
+          const surge = ((row.current - row.pre) / row.pre * 100).toFixed(1);
+          const surgeClass = surge >= 0 ? 'surge-up' : 'surge-down';
+          const supplyClass = row.supply === 'High' ? 'supply-high' : row.supply === 'Medium' ? 'supply-medium' : 'supply-low';
+          const sparkColor = surge >= 0 ? '#DC2626' : '#059669';
+          const spark = sparklineSVG(row.trend, sparkColor);
+          const formattedPre = '$' + row.pre.toFixed(2);
+          const formattedCurrent = '$' + row.current.toFixed(2);
+
+          return `<tr>
+            <td><span class="component-name">${row.name}</span></td>
+            <td><span class="component-spec">${row.spec}</span></td>
+            <td class="price-cell">${formattedPre}</td>
+            <td class="price-cell">${formattedCurrent}</td>
+            <td class="${surgeClass}">+${surge}%</td>
+            <td>${spark}<span class="mono" style="font-size:11px; color:var(--slate);">30d</span></td>
+            <td><span class="supply-badge ${supplyClass}">${row.supply}</span></td>
+          </tr>`;
+        }).join('');
+      }
+
+      document.querySelectorAll('th').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.textContent.trim().toLowerCase();
+          const map = {
+            'component': 'name',
+            'spec': 'spec',
+            'pre-ai low (2023)': 'pre',
+            'current price': 'current',
+            '% surge': 'surge',
+            '30-day trend': 'trend',
+            'supply pressure': 'supply'
+          };
+          const newKey = map[key] || 'name';
+          if (sortKey === newKey) sortAsc = !sortAsc;
+          else { sortKey = newKey; sortAsc = true; }
+          updateTable();
+        });
+      });
+
+      // ---------- TICKER LIVE SIMULATION ----------
+      function updateTicker() {
+        const ddr5Base = 3.42;
+        const ddr4Base = 2.18;
+        const ssdBase = 0.089;
+        const nandBase = 7.2;
+
+        const ddr5Val = ddr5Base + (Math.random() - 0.5) * 0.12;
+        const ddr4Val = ddr4Base + (Math.random() - 0.5) * 0.08;
+        const ssdVal = ssdBase + (Math.random() - 0.5) * 0.004;
+        const nandVal = nandBase + (Math.random() - 0.5) * 0.6;
+
+        const ddr5Pct = (Math.random() * 3 - 0.5).toFixed(1);
+        const ddr4Pct = (Math.random() * 2 - 0.3).toFixed(1);
+        const ssdPct = (Math.random() * 4 - 0.2).toFixed(1);
+        const nandPct = (Math.random() * 1.2 - 0.2).toFixed(1);
+
+        document.getElementById('ticker-ddr5').textContent = '$' + ddr5Val.toFixed(2) + '/GB';
+        document.getElementById('ticker-ddr4').textContent = '$' + ddr4Val.toFixed(2) + '/GB';
+        document.getElementById('ticker-ssd1').textContent = '$' + ssdVal.toFixed(3) + '/GB';
+        document.getElementById('ticker-nand').textContent = '+' + Math.abs(nandVal).toFixed(1) + '%';
+
+        const ddr5Chg = document.getElementById('ticker-ddr5-chg');
+        ddr5Chg.textContent = (ddr5Pct > 0 ? '+' : '') + ddr5Pct + '%';
+        ddr5Chg.className = 'ticker-change ' + (ddr5Pct > 0 ? 'up' : 'down');
+
+        const ddr4Chg = document.getElementById('ticker-ddr4-chg');
+        ddr4Chg.textContent = (ddr4Pct > 0 ? '+' : '') + ddr4Pct + '%';
+        ddr4Chg.className = 'ticker-change ' + (ddr4Pct > 0 ? 'up' : 'down');
+
+        const ssdChg = document.getElementById('ticker-ssd1-chg');
+        ssdChg.textContent = (ssdPct > 0 ? '+' : '') + ssdPct + '%';
+        ssdChg.className = 'ticker-change ' + (ssdPct > 0 ? 'up' : 'down');
+
+        const nandChg = document.getElementById('ticker-nand-chg');
+        nandChg.textContent = nandPct > 0 ? '▲' : '▼';
+        nandChg.className = 'ticker-change ' + (nandPct > 0 ? 'up' : 'down');
+
+        ['ticker-ddr5', 'ticker-ddr4', 'ticker-ssd1'].forEach(id => {
+          const el = document.getElementById(id);
+          el.classList.remove('flash-up', 'flash-down');
+          void el.offsetWidth;
+          el.classList.add(Math.random() > 0.4 ? 'flash-up' : 'flash-down');
+        });
+      }
+
+      setInterval(updateTicker, 4000);
+      updateTicker();
+
+      document.getElementById('table-date').textContent = new Date().toISOString().slice(0, 10);
+
+      // ============================================
+      // BUY TABS — DATA & RENDERING
+      // ============================================
+      const retailers = ['Amazon', 'Newegg', 'B&H Photo', 'Micro Center', 'Best Buy'];
+
+      // Each deal has a direct search URL for the retailer
+      const bestDealsData = [
+        { 
+          name: 'Corsair Vengeance DDR5', 
+          spec: '32GB (2×16GB) DDR5-6000 CL36', 
+          retailer: 'Newegg', 
+          price: 99.99, 
+          pergb: 3.12, 
+          preLow: 79.36, 
+          deal: 'hot', 
+          savings: 10.00,
+          url: 'https://www.newegg.com/p/pl?d=Corsair+Vengeance+DDR5+32GB+6000'
+        },
+        { 
+          name: 'Crucial Pro DDR4', 
+          spec: '32GB (2×16GB) DDR4-3200 CL22', 
+          retailer: 'Amazon', 
+          price: 54.99, 
+          pergb: 1.72, 
+          preLow: 55.68, 
+          deal: 'best', 
+          savings: 7.69,
+          url: 'https://www.amazon.com/s?k=Crucial+Pro+DDR4+32GB+3200'
+        },
+        { 
+          name: 'G.Skill Trident Z5', 
+          spec: '32GB (2×16GB) DDR5-6400 CL32', 
+          retailer: 'Micro Center', 
+          price: 114.99, 
+          pergb: 3.59, 
+          preLow: 89.99, 
+          deal: 'value', 
+          savings: 10.00,
+          url: 'https://www.microcenter.com/search/search_results.aspx?Ntt=G.Skill+Trident+Z5+DDR5+32GB'
+        },
+        { 
+          name: 'Samsung 990 Pro', 
+          spec: '2TB PCIe 4.0 NVMe M.2', 
+          retailer: 'B&H Photo', 
+          price: 149.99, 
+          pergb: 0.075, 
+          preLow: 129.99, 
+          deal: 'hot', 
+          savings: 19.99,
+          url: 'https://www.bhphotovideo.com/c/search?q=Samsung+990+Pro+2TB'
+        },
+        { 
+          name: 'Crucial P3 Plus', 
+          spec: '1TB PCIe 4.0 NVMe M.2', 
+          retailer: 'Amazon', 
+          price: 64.99, 
+          pergb: 0.065, 
+          preLow: 54.99, 
+          deal: 'best', 
+          savings: 10.00,
+          url: 'https://www.amazon.com/s?k=Crucial+P3+Plus+1TB'
+        },
+        { 
+          name: 'WD Black SN850X', 
+          spec: '2TB PCIe 4.0 NVMe M.2', 
+          retailer: 'Newegg', 
+          price: 159.99, 
+          pergb: 0.080, 
+          preLow: 139.99, 
+          deal: 'value', 
+          savings: 25.00,
+          url: 'https://www.newegg.com/p/pl?d=WD+Black+SN850X+2TB'
+        },
+        { 
+          name: 'Samsung 9100 Pro', 
+          spec: '2TB PCIe 5.0 NVMe M.2', 
+          retailer: 'Best Buy', 
+          price: 229.99, 
+          pergb: 0.115, 
+          preLow: 189.99, 
+          deal: 'hot', 
+          savings: 30.00,
+          url: 'https://www.bestbuy.com/site/searchpage.jsp?st=Samsung+9100+Pro+2TB'
+        },
+        { 
+          name: 'SK Hynix Platinum P41', 
+          spec: '2TB PCIe 4.0 NVMe M.2', 
+          retailer: 'Amazon', 
+          price: 139.99, 
+          pergb: 0.070, 
+          preLow: 124.99, 
+          deal: 'best', 
+          savings: 20.00,
+          url: 'https://www.amazon.com/s?k=SK+Hynix+Platinum+P41+2TB'
+        }
+      ];
+
+      const priceAlertsData = [
+        { 
+          name: 'Corsair Vengeance DDR5', 
+          spec: '32GB (2×16GB) DDR5-6000 CL36', 
+          current: 99.99, 
+          low30: 104.99, 
+          drop: 4.76, 
+          status: 'triggered',
+          url: 'https://www.newegg.com/p/pl?d=Corsair+Vengeance+DDR5+32GB+6000'
+        },
+        { 
+          name: 'Crucial Pro DDR4', 
+          spec: '32GB (2×16GB) DDR4-3200 CL22', 
+          current: 54.99, 
+          low30: 57.99, 
+          drop: 5.17, 
+          status: 'triggered',
+          url: 'https://www.amazon.com/s?k=Crucial+Pro+DDR4+32GB+3200'
+        },
+        { 
+          name: 'Samsung 990 Pro', 
+          spec: '2TB PCIe 4.0 NVMe M.2', 
+          current: 149.99, 
+          low30: 159.99, 
+          drop: 6.25, 
+          status: 'triggered',
+          url: 'https://www.bhphotovideo.com/c/search?q=Samsung+990+Pro+2TB'
+        },
+        { 
+          name: 'Crucial P3 Plus', 
+          spec: '1TB PCIe 4.0 NVMe M.2', 
+          current: 64.99, 
+          low30: 69.99, 
+          drop: 7.14, 
+          status: 'watching',
+          url: 'https://www.amazon.com/s?k=Crucial+P3+Plus+1TB'
+        }
+      ];
+
+      function renderBestDeals() {
+        const tbody = document.getElementById('best-deals-body');
+        tbody.innerHTML = bestDealsData.map((row, i) => {
+          const surge = ((row.price - row.preLow) / row.preLow * 100).toFixed(1);
+          const surgeClass = surge >= 0 ? 'surge-up' : 'surge-down';
+          const dealClass = row.deal === 'best' ? 'best' : row.deal === 'hot' ? 'hot' : 'value';
+          const dealLabel = row.deal === 'best' ? 'BEST' : row.deal === 'hot' ? 'HOT' : 'VALUE';
+          const savingsLabel = row.savings > 0 ? `<span class="savings-tag">save $${row.savings.toFixed(2)}</span>` : '';
+          const animDelay = (i * 60) + 'ms';
+
+          return `<tr class="animate-on-scroll" style="transition-delay: ${animDelay};">
+            <td><span class="component-name">${row.name}</span></td>
+            <td><span class="component-spec">${row.spec}</span></td>
+            <td><span class="mono" style="font-size:12px; color:var(--slate);">${row.retailer}</span></td>
+            <td class="price-cell">$${row.price.toFixed(2)}${savingsLabel}</td>
+            <td class="price-cell">$${row.pergb.toFixed(3)}</td>
+            <td class="${surgeClass}">+${surge}%</td>
+            <td><span class="deal-badge ${dealClass}">${dealLabel}</span></td>
+            <td><a href="${row.url}" target="_blank" rel="noopener noreferrer" class="buy-btn">Buy Now →</a></td>
+          </tr>`;
+        }).join('');
+        requestAnimationFrame(() => {
+          document.querySelectorAll('#best-deals-body .animate-on-scroll').forEach(el => el.classList.add('visible'));
+        });
+      }
+
+      function renderPriceAlerts() {
+        const tbody = document.getElementById('price-alerts-body');
+        tbody.innerHTML = priceAlertsData.map((row, i) => {
+          const statusClass = row.status === 'triggered' ? 'surge-up' : 'surge-down';
+          const statusLabel = row.status === 'triggered' ? '🔔 TRIGGERED' : '👀 WATCHING';
+          const dropClass = row.drop > 0 ? 'surge-down' : 'surge-up';
+          const animDelay = (i * 60) + 'ms';
+
+          return `<tr class="animate-on-scroll" style="transition-delay: ${animDelay};">
+            <td><span class="component-name">${row.name}</span></td>
+            <td><span class="component-spec">${row.spec}</span></td>
+            <td class="price-cell">$${row.current.toFixed(2)}</td>
+            <td class="price-cell">$${row.low30.toFixed(2)}</td>
+            <td class="${dropClass}">-${row.drop.toFixed(1)}%</td>
+            <td><span class="${statusClass}" style="font-size:12px; font-weight:600;">${statusLabel}</span></td>
+            <td><a href="${row.url}" target="_blank" rel="noopener noreferrer" class="buy-btn outline">Buy Low →</a></td>
+          </tr>`;
+        }).join('');
+        requestAnimationFrame(() => {
+          document.querySelectorAll('#price-alerts-body .animate-on-scroll').forEach(el => el.classList.add('visible'));
+        });
+      }
+
+      // Tab switching
+      document.querySelectorAll('.buy-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.buy-tab-btn').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+
+          document.querySelectorAll('.buy-panel').forEach(p => p.classList.remove('active'));
+          const target = btn.dataset.tab;
+          document.getElementById('panel-' + target).classList.add('active');
+
+          if (target === 'best-deals') renderBestDeals();
+          else renderPriceAlerts();
+        });
+      });
+
+      // ---------- LIVE MOTION: Auto-refresh deals with price flashes ----------
+      let dealRefreshCount = 0;
+      setInterval(() => {
+        dealRefreshCount++;
+        const syncEl = document.getElementById('last-sync-time');
+        if (syncEl) {
+          syncEl.textContent = dealRefreshCount + 's ago';
+          if (dealRefreshCount > 3) syncEl.textContent = 'just now';
+        }
+
+        bestDealsData.forEach((deal, i) => {
+          if (Math.random() > 0.6) {
+            const delta = (Math.random() - 0.5) * 3;
+            deal.price = Math.max(10, deal.price + delta);
+            deal.pergb = deal.price / (deal.spec.includes('32GB') ? 32 : deal.spec.includes('2TB') ? 2048 : 1024);
+          }
+        });
+
+        renderBestDeals();
+
+        requestAnimationFrame(() => {
+          document.querySelectorAll('#best-deals-body td:nth-child(4), #best-deals-body td:nth-child(5)').forEach((el, i) => {
+            el.classList.remove('price-flash', 'price-flash-down');
+            void el.offsetWidth;
+            el.classList.add(i % 2 === 0 ? 'price-flash' : 'price-flash-down');
+          });
+        });
+
+        if (dealRefreshCount % 2 === 0) {
+          priceAlertsData.forEach(alert => {
+            if (Math.random() > 0.5) {
+              alert.drop = Math.max(0.5, alert.drop + (Math.random() - 0.3) * 2);
+            }
+          });
+          renderPriceAlerts();
+        }
+      }, 15000);
+
+      // ---------- ADD PRICE ALERT (demo) ----------
+      window.addPriceAlert = function() {
+        const nameInput = document.getElementById('alert-input');
+        const priceInput = document.getElementById('alert-price-input');
+        const name = nameInput.value.trim();
+        const price = parseFloat(priceInput.value);
+
+        if (!name) {
+          alert('Please enter a component name.');
+          return;
+        }
+        if (isNaN(price) || price <= 0) {
+          alert('Please enter a valid target price.');
+          return;
+        }
+
+        // Build a generic search URL for the new alert
+        const searchQuery = encodeURIComponent(name + ' RAM SSD');
+        priceAlertsData.unshift({
+          name: name,
+          spec: 'Custom alert',
+          current: price * 1.05,
+          low30: price * 1.10,
+          drop: 4.5,
+          status: 'watching',
+          url: 'https://www.amazon.com/s?k=' + searchQuery
+        });
+
+        renderPriceAlerts();
+
+        document.querySelectorAll('.buy-tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        document.querySelector('[data-tab="price-alerts"]').classList.add('active');
+        document.querySelector('[data-tab="price-alerts"]').setAttribute('aria-selected', 'true');
+        document.querySelectorAll('.buy-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('panel-price-alerts').classList.add('active');
+
+        nameInput.value = '';
+        priceInput.value = '';
+      };
+
+      // ---------- SCROLL ANIMATION ----------
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+      // ---------- INIT ----------
+      window.addEventListener('resize', resizeCanvas);
+      setTimeout(() => {
+        resizeCanvas();
+        updateTable();
+        renderBestDeals();
+        renderPriceAlerts();
+      }, 50);
+
+      resizeCanvas();
+      updateTable();
+      renderBestDeals();
+      renderPriceAlerts();
+    })();
+  </script>
+</body>
+</html>
